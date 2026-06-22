@@ -1,0 +1,12 @@
+{
+    "name": "audio-recommendation-system",
+    "version": "1.0.0",
+    "description": "Music Recommendation System",
+    "main": "index.js",
+    "dependencies": {
+        "mongodb": "^6.3.0"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}

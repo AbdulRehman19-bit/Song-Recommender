@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictions | Music Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+    <div class="app-container" style="grid-template-columns: 1fr; grid-template-rows: 1fr;">
+        <main class="main-content" style="max-height: 100vh;">
+            <header class="header">
+                <h1>🎯 Model Predictions</h1>
+                <p>AI-powered music analysis results</p>
+                <a href="/"
+                    style="display: inline-block; margin-top: 1rem; color: var(--accent-primary); text-decoration: none;">←
+                    Back to Player</a>
+            </header>
+
+            <div class="recommendations-list" style="max-width: 600px;">
+                {% for prediction in predictions %}
+                <div class="recommendation-item">
+                    <div class="recommendation-artwork">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <div class="recommendation-info">
+                        <h4>Prediction {{ loop.index }}</h4>
+                        <p>{{ prediction }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+
+                {% if not predictions %}
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <p>No predictions available</p>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

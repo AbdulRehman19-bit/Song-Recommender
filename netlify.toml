@@ -1,0 +1,22 @@
+[build]
+  publish = "public"
+
+[functions]
+  directory = "functions"
+
+[[redirects]]
+  from = "/api/songs"
+  to = "/.netlify/functions/songs"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/recommend/*"
+  to = "/.netlify/functions/recommend/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

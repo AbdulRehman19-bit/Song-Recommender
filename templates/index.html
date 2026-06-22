@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Recommender | Big Data Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>🎵 Music Recommender</h1>
+                <p>Big Data Music Recommendation System</p>
+            </header>
+            
+            <div id="song-grid" class="song-grid">
+                <!-- Loading State -->
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Loading songs...</p>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Sidebar - Recommendations -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+                <h2>Recommendations</h2>
+            </div>
+            
+            <div id="recommendations" class="recommendations-list">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M9 18V5l12-2v13M6 21a3 3 0 100-6 3 3 0 000 6zM18 19a3 3 0 100-6 3 3 0 000 6z"></path>
+                    </svg>
+                    <p>Select a song to see<br>similar recommendations</p>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Player Bar -->
+        <footer class="player-bar">
+            <!-- Now Playing Info -->
+            <div class="now-playing">
+                <div class="now-playing-artwork">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </div>
+                <div class="now-playing-info">
+                    <h4 id="current-song-title">No song selected</h4>
+                    <p id="current-song-artist">-</p>
+                </div>
+            </div>
+            
+            <!-- Player Controls -->
+            <div class="player-controls">
+                <div class="control-buttons">
+                    <button class="control-btn" id="prev-btn" title="Previous">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"></path>
+                        </svg>
+                    </button>
+                    <button class="control-btn play-btn" id="play-btn" title="Play">
+                        <svg viewBox="0 0 24 24" fill="currentColor" id="play-icon">
+                            <path d="M8 5v14l11-7z"></path>
+                        </svg>
+                    </button>
+                    <button class="control-btn" id="next-btn" title="Next">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="progress-container">
+                    <span class="time-display" id="current-time">0:00</span>
+                    <div class="progress-bar" id="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="time-display" id="duration">0:00</span>
+                </div>
+            </div>
+            
+            <!-- Volume Controls -->
+            <div class="volume-controls">
+                <button class="control-btn" id="volume-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" id="volume-icon">
+                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"></path>
+                    </svg>
+                </button>
+                <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="80">
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Hidden Audio Element -->
+    <audio id="audio-player"></audio>
+    
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
