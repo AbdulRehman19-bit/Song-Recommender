@@ -12,3 +12,7 @@ Hierarchy
     |                                       |_*MP3 FILES*
     |                   
     |
+
+## Author
+
+Built by [Abdul Rehman](https://portfolio-abdul-rehman.netlify.app), AI engineer and full-stack developer.
